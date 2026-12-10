@@ -149,6 +149,19 @@
       "plM" : 52780316221407,
       "prP" : 0
     },
+    "\/src\/images\/drums.png" : {
+      "ft" : 32768,
+      "iS" : 686106,
+      "oA" : 0,
+      "oAP" : "\/build\/images\/drums.png",
+      "oF" : 0,
+      "oIPL" : 0,
+      "opt" : 1,
+      "oT" : 1,
+      "ou" : "lpckwebp-none",
+      "q" : 90,
+      "rq" : 75
+    },
     "\/src\/images\/hero-bg.png" : {
       "ft" : 32768,
       "iS" : 2494918,
