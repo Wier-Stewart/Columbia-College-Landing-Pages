@@ -129,6 +129,16 @@
       "q" : 90,
       "rq" : 75
     },
+    "\/src\/images\/checkers.svg" : {
+      "ft" : 2097152,
+      "miP" : 0,
+      "oA" : 0,
+      "oAP" : "\/build\/images\/checkers.svg",
+      "oF" : 0,
+      "opt" : 1,
+      "plM" : 52780316221407,
+      "prP" : 0
+    },
     "\/src\/images\/ColumbiaCollege-FullStacked-1PMS.svg" : {
       "ft" : 2097152,
       "miP" : 0,
@@ -211,6 +221,19 @@
       "q" : 90,
       "rq" : 75
     },
+    "\/src\/images\/sample.png" : {
+      "ft" : 32768,
+      "iS" : 2946912,
+      "oA" : 0,
+      "oAP" : "\/build\/images\/sample.png",
+      "oF" : 0,
+      "oIPL" : 0,
+      "opt" : 1,
+      "oT" : 1,
+      "ou" : "lpckwebp-none",
+      "q" : 90,
+      "rq" : 75
+    },
     "\/src\/images\/SC-sticker.png" : {
       "ft" : 32768,
       "iS" : 298248,
@@ -223,6 +246,16 @@
       "ou" : "lpckwebp-none",
       "q" : 90,
       "rq" : 75
+    },
+    "\/src\/images\/scribble-edge.svg" : {
+      "ft" : 2097152,
+      "miP" : 0,
+      "oA" : 0,
+      "oAP" : "\/build\/images\/scribble-edge.svg",
+      "oF" : 0,
+      "opt" : 1,
+      "plM" : 52780316221407,
+      "prP" : 0
     },
     "\/src\/images\/squiggle-crown.svg" : {
       "ft" : 2097152,
