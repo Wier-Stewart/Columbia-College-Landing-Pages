@@ -482,13 +482,11 @@ p {
             }
 
             // Overrides the blink/draw loop for solid elements like the crown
-            .doodle-wobble {
+            .doodle-blink {
                 opacity: 1;
                 stroke-dasharray: none;
                 stroke-dashoffset: 0;
-                transform-box: fill-box;
-                transform-origin: bottom center;
-                animation: crownRock 5s ease-in-out infinite alternate;
+                animation: crownBlink 4s linear infinite;
             }
         }
     }
@@ -1425,15 +1423,42 @@ footer {
 
 
 }
+
 @keyframes crownRock {
     0% {
         transform: rotate(-6deg);
     }
+
     50% {
         transform: rotate(5deg);
     }
+
     100% {
         transform: rotate(-4deg);
+    }
+}
+
+@keyframes crownBlink {
+
+    0%,
+    19%,
+    21%,
+    23%,
+    25%,
+    54%,
+    56%,
+    100% {
+        opacity: 1;
+    }
+
+    20%,
+    24%,
+    55% {
+        opacity: 0.15;
+    }
+
+    22% {
+        opacity: 0;
     }
 }
 
