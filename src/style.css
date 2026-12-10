@@ -1,23 +1,31 @@
 @import url("https://use.typekit.net/bko7run.css");
 /* ==========================================================================
-   TABLE OF CONTENTS
-   1. Variables & Tokens
-   2. Breakpoints & Mixins
-   3. Base & Typography
-   4. Layout & Reusable Components
-   5. Page Sections (Header, Hero, Subhero, Trustbar, Features, FAQ, Form, Footer)
-   6. Third-Party Embeds (Slate Form Overrides)
-   7. Animations & Accessibility
-   ========================================================================== */
+TABLE OF CONTENTS
+
+Variables & Tokens
+
+Breakpoints & Mixins
+
+Base & Typography
+
+Layout & Reusable Components
+
+Page Sections (Header, Hero, Subhero, Trustbar, Features, FAQ, Form, Footer)
+
+Third-Party Embeds (Slate Form Overrides)
+
+Animations & Accessibility
+========================================================================== */
 /* ==========================================================================
-   1. Variables & Tokens
-   ========================================================================== */
+
+Variables & Tokens
+========================================================================== */
 /* ==========================================================================
-   2. Breakpoints & Mixins
-   ========================================================================== */
+2. Breakpoints & Mixins
+========================================================================== */
 /* ==========================================================================
-   3. Base & Typography
-   ========================================================================== */
+3. Base & Typography
+========================================================================== */
 *,
 *::before,
 *::after {
@@ -33,6 +41,11 @@ html {
 body {
   max-width: 2560px;
   margin: 0 auto;
+}
+@media (max-width: 768px) {
+  body {
+    padding-bottom: 68px;
+  }
 }
 
 html,
@@ -72,8 +85,8 @@ p:last-child {
 }
 
 /* ==========================================================================
-   4. Layout & Reusable Components
-   ========================================================================== */
+4. Layout & Reusable Components
+========================================================================== */
 .container {
   max-width: 1280px;
   margin-inline: auto;
@@ -85,7 +98,7 @@ p:last-child {
 
 .btn {
   display: inline-block;
-  padding: 0.7em 1.5em;
+  padding: 0.75em 1.75em;
   border: none;
   border-radius: 0;
   background-color: #ee3424;
@@ -94,21 +107,49 @@ p:last-child {
   color: #ffffff;
   font-family: proxima-nova, sans-serif;
   font-size: 1rem;
-  font-weight: 600;
+  font-weight: 700;
+  letter-spacing: 0.03em;
   text-decoration: none;
   text-transform: uppercase;
   cursor: pointer;
 }
+.btn--gold {
+  display: inline-block;
+  padding: 0.75em 1.75em;
+  border: none;
+  border-radius: 4px;
+  background-color: #fbb03a;
+  background-clip: border-box;
+  box-shadow: none;
+  color: #3d240d;
+  font-family: proxima-nova, sans-serif;
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-decoration: none;
+  text-transform: uppercase;
+  cursor: pointer;
+  border: 2px solid #fbb03a;
+  font-weight: 800;
+  box-shadow: 5px 5px 0 #ffffff;
+  transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.22s ease, background-color 0.2s ease;
+}
+.btn--gold:hover {
+  transform: translate(-4px, -4px);
+  box-shadow: 7px 7px 0 #6fbe8a;
+  border-color: #6fbe8a;
+  background-color: rgb(98.6303775241%, 72.9499561018%, 32.5460930641%);
+}
+.btn--gold:active {
+  transform: translate(0, 0);
+  box-shadow: 2px 2px 0 #6fbe8a;
+}
 
-/* ==========================================================================
-   5. Page Sections
-   ========================================================================== */
 .campaign-head {
+  margin: 0.2em auto;
   color: #573393;
   font-weight: 900;
-  margin: 0.2em auto;
   text-align: center;
-  font-weight: 900;
 }
 .campaign-head span {
   position: relative;
@@ -118,20 +159,20 @@ p:last-child {
 .sketch-underline {
   position: absolute;
   left: -4%;
-  /* Extends slightly under the 'e' in "Here." to match your crop */
   bottom: -10px;
   width: 102%;
   height: 20px;
   overflow: visible;
 }
-
-.continuous-line {
-  /* 480 covers the full crossover round-trip path length */
+.sketch-underline .continuous-line {
   stroke-dasharray: 480;
   stroke-dashoffset: 480;
   animation: drawCrossover 1.5s ease-in-out infinite alternate;
 }
 
+/* ==========================================================================
+5. Page Sections
+========================================================================== */
 /* --- Sticky Header / Logo Banner --- */
 .logo-banner {
   position: sticky;
@@ -173,33 +214,31 @@ p:last-child {
   padding: 5px;
 }
 
-/* --- Hero --- */
+/* --- Hero (Full-Width Stacked Layout) --- */
 .hero {
   position: relative;
   display: flex;
+  flex-direction: column;
   width: 100%;
   margin-top: -50px;
-  background-position: center;
-  background-repeat: no-repeat;
-  background-size: cover;
   container-type: inline-size;
-  flex-direction: column;
   overflow-x: clip;
   overflow-y: hidden;
 }
-.hero:after {
+.hero::after {
   content: "";
   display: block;
-  width: 101%;
-  height: 20%;
   position: absolute;
   bottom: -3%;
   left: 0;
-  z-index: 2;
+  z-index: 4;
+  width: 101%;
+  height: 20%;
   background-image: url("/src/images/checkers.svg");
   background-size: contain;
   background-repeat: repeat-x;
   background-position: 10% center;
+  pointer-events: none;
 }
 .hero--top {
   --slant: 6.5cqw;
@@ -267,9 +306,6 @@ p:last-child {
   fill: var(--accent-color);
   transition: fill 0.3s ease;
 }
-.hero--top-tag {
-  /* --- Color Theme Modifiers --- */
-}
 .hero--top-tag.theme-white-purple {
   --base-color: #ffffff;
   --accent-color: #573393;
@@ -292,10 +328,11 @@ p:last-child {
   width: 100%;
   height: auto;
   margin: -15cqw auto 0;
-  animation: heroFadeIn 0.7s ease-out 0.15s both;
   aspect-ratio: 16/9;
   background-size: cover;
   background-position: center;
+  background-repeat: no-repeat;
+  animation: heroFadeIn 0.7s ease-out 0.15s both;
 }
 .hero--feature::before {
   content: "";
@@ -327,20 +364,19 @@ p:last-child {
 }
 .hero--inner {
   position: relative;
-  z-index: 1;
+  z-index: 15;
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
   max-width: 1280px;
-  margin: auto;
   width: 100%;
-  z-index: 5;
+  margin: auto;
 }
 .hero--inner-label {
   position: absolute;
   bottom: -1em;
   left: 0;
-  z-index: 5;
+  z-index: 15;
   width: max-content;
   max-width: 70%;
   margin: 0;
@@ -357,9 +393,9 @@ p:last-child {
 @media (max-width: 600px) {
   .hero--inner-label {
     position: static;
-    width: calc(100% + 40px);
+    width: 100%;
     max-width: none;
-    margin: 0 -20px;
+    margin: 0;
   }
 }
 
@@ -379,14 +415,45 @@ p:last-child {
 }
 .subhero {
   position: relative;
+  overflow: hidden;
   background-color: #573393;
   background-image: linear-gradient(#382246, #573393);
   color: #ffffff;
   text-align: center;
 }
+.subhero .subhero-ambient-doodles {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  opacity: 0.22;
+}
+.subhero .subhero-ambient-doodles .ambient-float {
+  animation: gentleFloat 5s ease-in-out infinite alternate;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.subhero .subhero-ambient-doodles .ambient-float-delay {
+  animation: gentleFloat 6s ease-in-out 1.5s infinite alternate-reverse;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.subhero .container {
+  position: relative;
+  z-index: 2;
+}
 .subhero .lead {
   font-size: 1.3rem;
   font-weight: 100;
+}
+.subhero .microcopy {
+  display: block;
+  margin-top: 40px;
+  font-size: 0.85rem;
+  font-style: italic;
+  font-weight: 200;
+  line-height: 1.1em;
 }
 
 .animated-cta-wrapper {
@@ -399,26 +466,16 @@ p:last-child {
     margin: 55px auto 25px;
   }
 }
-.animated-cta-wrapper .btn {
-  transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.22s ease;
-}
-.animated-cta-wrapper .btn:hover {
-  transform: translate(-4px, -4px);
-  box-shadow: 6px 6px 0 #fbb03a;
-}
-.animated-cta-wrapper .btn:active {
-  transform: translate(0, 0);
-  box-shadow: 2px 2px 0 #fbb03a;
-}
 
 .swirl-arrow {
   position: absolute;
   top: -90%;
-  left: -12%;
+  left: -18%;
   z-index: 10;
   width: 66px;
   height: auto;
   pointer-events: none;
+  animation: swirlRestHide 6.5s linear infinite;
 }
 @media (max-width: 600px) {
   .swirl-arrow {
@@ -434,19 +491,16 @@ p:last-child {
   stroke-dasharray: 100;
   stroke-dashoffset: 100;
 }
-
-.microcopy {
-  display: block;
-  margin-top: 40px;
-  font-size: 0.8rem;
-  font-style: italic;
-  font-weight: 200;
-  line-height: 1.1em;
+.swirl-arrow .swirl-shaft {
+  animation: swirlShaftLoop 6.5s cubic-bezier(0.35, 0, 0.25, 1) infinite;
+}
+.swirl-arrow .swirl-head {
+  animation: swirlHeadLoop 6.5s ease-in-out infinite;
 }
 
-/* --- Trustbar --- */
+/* --- Rotating Proof Strip --- */
 .trustbar {
-  padding: 40px 60px;
+  padding: 36px 60px;
 }
 @media (max-width: 992px) {
   .trustbar {
@@ -461,35 +515,77 @@ p:last-child {
 .trustbar {
   background-color: #ffffff;
   color: #573393;
-  font-size: 1.1rem;
+  font-size: 1.15rem;
   font-style: italic;
-  font-weight: 200;
-  line-height: 1em;
+  font-weight: 400;
+  line-height: 1.2em;
   text-align: center;
 }
-.trustbar span {
+.trustbar .proof-rotator {
   position: relative;
-  display: inline-flex;
+  max-width: 860px;
+  margin: 0 auto;
+  min-height: 2.2em;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
-.trustbar span::before, .trustbar span::after {
+.trustbar .proof-item {
+  position: absolute;
+  inset: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 0.45s ease, transform 0.45s ease;
+  pointer-events: none;
+}
+.trustbar .proof-item.active {
+  position: relative;
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+.trustbar .proof-item::before, .trustbar .proof-item::after {
   content: "";
   display: inline-block;
   width: 10px;
   height: 10px;
   aspect-ratio: 1;
-  margin: auto;
+  flex-shrink: 0;
   border-radius: 100%;
   background-color: #6fbe8a;
   animation: blink 0.8s ease-in-out infinite alternate;
 }
-.trustbar span::before {
+.trustbar .proof-item::before {
   margin-right: 1.3ch;
 }
-.trustbar span::after {
+.trustbar .proof-item::after {
   margin-left: 1.3ch;
 }
+.trustbar .proof-dots {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 12px;
+}
+.trustbar .proof-dots .proof-dot {
+  width: 8px;
+  height: 8px;
+  padding: 0;
+  border: none;
+  border-radius: 100%;
+  background-color: rgb(87.4688057041%, 83.4046345811%, 94.2424242424%);
+  cursor: pointer;
+  transition: background-color 0.25s ease, transform 0.25s ease;
+}
+.trustbar .proof-dots .proof-dot.active {
+  background-color: #573393;
+  transform: scale(1.25);
+}
 
-/* --- Feature Cards --- */
+/* --- Feature Cards (3 Unnumbered Cards + Single Scroll-Triggered Circle) --- */
 .feature {
   background-color: #f6f4f9;
 }
@@ -531,35 +627,27 @@ p:last-child {
 }
 
 .feature-cards {
-  display: flex;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
   gap: 30px;
   margin: 60px auto;
 }
 @media (max-width: 992px) {
   .feature-cards {
-    flex-wrap: wrap;
-    gap: 20px;
+    grid-template-columns: 1fr;
+    gap: 32px;
+    max-width: 540px;
   }
 }
 
 .feature-card {
   position: relative;
-  flex: 1 1 25%;
-  padding: 30px;
+  padding: 32px 30px;
   border: 1px solid rgb(87.4688057041%, 83.4046345811%, 94.2424242424%);
   border-radius: 22px;
   background-color: #ffffff;
   box-shadow: 0 1px 8px rgba(33, 33, 33, 0.05);
-}
-@media (max-width: 992px) {
-  .feature-card {
-    flex-basis: calc(50% - 10px);
-  }
-}
-@media (max-width: 600px) {
-  .feature-card {
-    flex-basis: 100%;
-  }
+  transition: border-color 0.35s ease, box-shadow 0.35s ease;
 }
 .feature-card--circle {
   position: absolute;
@@ -599,28 +687,11 @@ p:last-child {
   transform: scale(1.3) translate(2px, -2px);
   background-color: #6fbe8a;
 }
-.feature-card.active {
-  border-color: #ee3424;
-  transform: translateY(-6px);
-  box-shadow: 0 10px 24px rgba(56, 34, 70, 0.14);
-}
-.feature-card.active .feature-card--circle {
-  opacity: 1;
-  transition: opacity 0.05s ease;
-}
-.feature-card.active .feature-card--circle .circle-reveal-stroke {
-  stroke-dashoffset: 0;
-  transition: stroke-dashoffset 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.05s;
-}
-.feature-card.active .feature-card--icon::before {
-  transform: scale(1.3) translate(2px, -2px);
-  background-color: #6fbe8a;
-}
 .feature-card--icon {
   position: relative;
   width: 35px;
   height: 35px;
-  margin-bottom: 10px;
+  margin-bottom: 12px;
   padding: 2px;
 }
 .feature-card--icon::before {
@@ -642,17 +713,28 @@ p:last-child {
   color: #382246;
   filter: drop-shadow(-1px -1px 0 #ffffff) drop-shadow(-1px 1px 0 #ffffff);
 }
+.feature-card.circle-drawn {
+  border-color: rgba(238, 52, 36, 0.5);
+  box-shadow: 0 10px 24px rgba(56, 34, 70, 0.12);
+}
+.feature-card.circle-drawn .feature-card--circle .circle-stroke {
+  stroke-dashoffset: 0;
+}
+.feature-card.circle-drawn .feature-card--icon::before {
+  transform: scale(1.3) translate(2px, -2px);
+  background-color: #6fbe8a;
+}
 .feature-card h3 {
   margin: 0 0 0.8em;
   color: #573393;
-  font-size: 1.1rem;
-  line-height: 1em;
+  font-size: 1.15rem;
+  line-height: 1.1em;
 }
 .feature-card p {
   margin-top: 0;
   color: #382246;
   font-size: 0.95rem;
-  line-height: 1.1em;
+  line-height: 1.35em;
 }
 
 /* --- FAQ Section --- */
@@ -719,8 +801,21 @@ p:last-child {
 .faq--answer {
   padding-left: 40px;
 }
+@media (max-width: 600px) {
+  .faq--answer {
+    padding-left: 0;
+  }
+}
+.faq--answer a {
+  color: #573393;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.faq--answer a:hover {
+  color: #382246;
+}
 
-/* Dynamic stack-in entrance for any number of FAQ items */
 .faq-stack-ready .faq {
   opacity: 0;
   transform: translateY(36px) scale(0.97);
@@ -728,13 +823,12 @@ p:last-child {
   transition-delay: calc(var(--faq-index, 0) * 140ms);
   will-change: opacity, transform;
 }
-
 .faq-stack-ready.is-visible .faq {
   opacity: 1;
   transform: translateY(0) scale(1);
 }
 
-/* --- Application Form Section --- */
+/* --- Primary Apply Callout & Counselor Backup Form Section --- */
 .form-section {
   position: relative;
   overflow-x: clip;
@@ -759,9 +853,35 @@ p:last-child {
 .form-section .container {
   max-width: 1140px;
 }
-.form-section h2 {
-  margin: 0 auto 0.5em;
+.form-section .apply-primary-banner {
+  max-width: 800px;
+  margin: 0 auto 48px;
+  padding: 36px 30px;
+  border-radius: 24px;
+  background: rgba(56, 34, 70, 0.55);
+  border: 1.5px solid rgba(255, 255, 255, 0.25);
+  backdrop-filter: blur(6px);
   text-align: center;
+}
+.form-section .apply-primary-banner h2 {
+  margin: 0 auto 0.4em;
+  text-align: center;
+}
+.form-section .apply-primary-banner p {
+  max-width: 560px;
+  margin: 0 auto 1.4em;
+  font-weight: 200;
+}
+.form-section .backup-divider {
+  max-width: 800px;
+  margin: 0 auto 16px;
+  text-align: center;
+}
+.form-section .backup-divider h3 {
+  margin: 0 auto 0.35em;
+  font-family: "plantin", sans-serif;
+  font-size: clamp(1.35rem, 3vw, 2rem);
+  line-height: 1.15em;
 }
 .form-section .sticker {
   position: absolute;
@@ -776,14 +896,7 @@ p:last-child {
     left: 10px;
   }
 }
-@media (max-width: 600px) {
-  .form-section .sticker {
-    bottom: 20px;
-    left: 10px;
-  }
-}
 
-/* --- Shared Sticker Animation for FAQ & Form --- */
 .sticker {
   transform-origin: bottom center;
   opacity: 0;
@@ -796,7 +909,7 @@ p:last-child {
   transform: scale(1) rotate(0deg);
 }
 
-/* --- Footer --- */
+/* --- Footer & Sticky Mobile Apply Bar --- */
 footer {
   background: #382246;
 }
@@ -845,13 +958,47 @@ footer .footer--sub {
   text-align: center;
 }
 
+.mobile-sticky-apply {
+  display: none;
+}
+@media (max-width: 768px) {
+  .mobile-sticky-apply {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 95;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px 16px;
+    background: rgba(56, 34, 70, 0.96);
+    backdrop-filter: blur(8px);
+    border-top: 1px solid rgba(255, 255, 255, 0.16);
+    box-shadow: 0 -4px 16px rgba(33, 33, 33, 0.25);
+  }
+  .mobile-sticky-apply span {
+    color: #ffffff;
+    font-size: 0.78rem;
+    font-weight: 600;
+    line-height: 1.2;
+  }
+  .mobile-sticky-apply .btn--gold {
+    padding: 0.65em 1.35em;
+    font-size: 0.88rem;
+    white-space: nowrap;
+    box-shadow: 3px 3px 0 #6fbe8a;
+  }
+}
+
 /* ==========================================================================
-   6. Third-Party Embeds (Slate Form Overrides)
-   ========================================================================== */
+6. Third-Party Embeds (Slate Form Overrides)
+========================================================================== */
 .form_container[id^=form_] {
   position: relative;
   max-width: 800px;
-  margin: 40px auto;
+  margin: 32px auto 40px;
   padding: 20px;
   border-radius: 32px;
   background-color: #ffffff;
@@ -938,7 +1085,7 @@ footer .footer--sub {
 }
 .form_container[id^=form_] .form_action_submit button {
   display: inline-block;
-  padding: 0.7em 1.5em;
+  padding: 0.75em 1.75em;
   border: none;
   border-radius: 12px;
   background-color: #6fbe8a;
@@ -947,16 +1094,16 @@ footer .footer--sub {
   color: #382246;
   font-family: proxima-nova, sans-serif;
   font-size: 1rem;
-  font-weight: 600;
+  font-weight: 700;
+  letter-spacing: 0.03em;
   text-decoration: none;
   text-transform: uppercase;
   cursor: pointer;
 }
 
 /* ==========================================================================
-   7. Animations & Accessibility
-   ========================================================================== */
-/* --- Keyframes --- */
+7. Animations & Accessibility
+========================================================================== */
 @keyframes heroFadeIn {
   from {
     opacity: 0;
@@ -975,101 +1122,21 @@ footer .footer--sub {
   1% {
     opacity: 1;
   }
-  /* 1. Stroke finishes drawing (~0.4s into the 6s loop) */
   7% {
     stroke-dashoffset: 0;
     opacity: 1;
   }
-  /* 2. Hold the finished yellow lettering on screen */
   70% {
     stroke-dashoffset: 0;
     opacity: 1;
   }
-  /* 3. Fade out cleanly instead of rewinding backward */
   76% {
     stroke-dashoffset: 0;
     opacity: 0;
   }
-  /* 4. Reset stroke invisibly & pause before next loop */
   77%, 100% {
     stroke-dashoffset: 115;
     opacity: 0;
-  }
-}
-@keyframes swirlShaftLoop {
-  0% {
-    stroke-dashoffset: 100;
-  }
-  18% {
-    stroke-dashoffset: 0;
-  }
-  60% {
-    stroke-dashoffset: 0;
-  }
-  78%, 100% {
-    stroke-dashoffset: 100;
-  }
-}
-@keyframes swirlHeadLoop {
-  0%, 16% {
-    stroke-dashoffset: 100;
-  }
-  23% {
-    stroke-dashoffset: 0;
-  }
-  55% {
-    stroke-dashoffset: 0;
-  }
-  62%, 100% {
-    stroke-dashoffset: 100;
-  }
-}
-@keyframes swirlRestHide {
-  0% {
-    opacity: 0;
-  }
-  1%, 77% {
-    opacity: 1;
-  }
-  78%, 100% {
-    opacity: 0;
-  }
-}
-@keyframes crownRock {
-  0% {
-    transform: rotate(4deg);
-  }
-  100% {
-    transform: rotate(-2deg);
-  }
-}
-@keyframes blink {
-  0% {
-    opacity: 0.25;
-  }
-  100% {
-    opacity: 1;
-  }
-}
-@keyframes stickerWiggle {
-  0%, 100% {
-    transform: rotate(0deg) scale(1.05);
-  }
-  25% {
-    transform: rotate(-7deg) scale(1.08);
-  }
-  75% {
-    transform: rotate(7deg) scale(1.08);
-  }
-}
-@keyframes drawCrossover {
-  0%, 15% {
-    stroke-dashoffset: 480;
-    /* Hidden at top-left */
-  }
-  80%, 100% {
-    stroke-dashoffset: 0;
-    /* Draws left-to-right, crosses over, and ends bottom-left */
   }
 }
 @keyframes doodleDrawLoop {
@@ -1089,18 +1156,64 @@ footer .footer--sub {
     opacity: 0;
   }
 }
-/* --- Hero Entrance & Handwriting Reveal --- */
-.hero--inner-tag {
-  --loop-duration: 6s;
-  --speed: 0.35;
-  --write-delay: 0.45s;
-  animation: heroFadeIn 0.7s ease-out both;
+@keyframes swirlShaftLoop {
+  0% {
+    stroke-dashoffset: 100;
+  }
+  18%, 60% {
+    stroke-dashoffset: 0;
+  }
+  78%, 100% {
+    stroke-dashoffset: 100;
+  }
 }
-
-.hero--inner-feature {
-  animation: heroFadeIn 0.7s ease-out 0.15s both;
+@keyframes swirlHeadLoop {
+  0%, 16% {
+    stroke-dashoffset: 100;
+  }
+  23%, 55% {
+    stroke-dashoffset: 0;
+  }
+  62%, 100% {
+    stroke-dashoffset: 100;
+  }
 }
-
+@keyframes swirlRestHide {
+  0% {
+    opacity: 0;
+  }
+  1%, 77% {
+    opacity: 1;
+  }
+  78%, 100% {
+    opacity: 0;
+  }
+}
+@keyframes blink {
+  0% {
+    opacity: 0.25;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+@keyframes gentleFloat {
+  0% {
+    transform: translateY(0) rotate(-3deg);
+  }
+  100% {
+    transform: translateY(-10px) rotate(4deg);
+  }
+}
+@keyframes drawCrossover {
+  0%, 15% {
+    stroke-dashoffset: 480;
+  }
+  80%, 100% {
+    stroke-dashoffset: 0;
+  }
+}
+/* --- SVG Handwriting Reveal Strokes --- */
 .reveal-stroke {
   fill: none;
   stroke: #ffffff;
@@ -1151,19 +1264,6 @@ footer .footer--sub {
   animation-delay: calc(var(--write-delay) + 3.05s * var(--speed));
 }
 
-/* --- Swirl CTA Arrow --- */
-.swirl-arrow {
-  animation: swirlRestHide 6.5s linear infinite;
-}
-
-.swirl-shaft {
-  animation: swirlShaftLoop 6.5s cubic-bezier(0.35, 0, 0.25, 1) infinite;
-}
-
-.swirl-head {
-  animation: swirlHeadLoop 6.5s ease-in-out infinite;
-}
-
 /* --- Scroll Reveal --- */
 .animate-ready {
   opacity: 0;
@@ -1179,30 +1279,18 @@ footer .footer--sub {
   transition-delay: 0ms;
 }
 
-.feature-card:nth-child(1) {
-  transition-delay: 0ms;
-}
-.feature-card:nth-child(2) {
-  transition-delay: 120ms;
-}
-.feature-card:nth-child(3) {
-  transition-delay: 240ms;
-}
-.feature-card:nth-child(4) {
-  transition-delay: 360ms;
-}
-
 /* --- Reduced Motion --- */
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
-  .hero--inner-tag,
-  .hero--inner-feature,
+  .hero--top-tag,
+  .hero--feature,
   .swirl-arrow,
-  .trustbar span::before,
-  .trustbar span::after,
-  .sticker:hover {
+  .trustbar .proof-item::before,
+  .trustbar .proof-item::after,
+  .subhero-ambient-doodles .ambient-float,
+  .subhero-ambient-doodles .ambient-float-delay {
     animation: none;
   }
   .swirl-arrow {
@@ -1218,15 +1306,8 @@ footer .footer--sub {
     transition: none;
     stroke-dashoffset: 0;
   }
-  .feature-card--circle {
-    transition: none;
-  }
   .animate-ready,
-  .faq-stack-ready .faq {
-    opacity: 1;
-    transform: none;
-    transition: none;
-  }
+  .faq-stack-ready .faq,
   .sticker,
   .reveal.is-visible .sticker {
     opacity: 1;

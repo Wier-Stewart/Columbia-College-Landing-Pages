@@ -90,91 +90,91 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
-  /* ========================================================================
-     3. Feature Cards Auto-Rotation (3s Loop)
-     ======================================================================== */
-  /* ========================================================================
-     3. Feature Cards Auto-Rotation + Hand-Drawn Circle (3s Loop)
-     ======================================================================== */
-  const cardsContainer = document.querySelector(".feature-cards");
-  const cards = document.querySelectorAll(".feature-card");
+  /* --- Responsive Feature Card Circle (Desktop Cycle / Mobile Scroll-Active) --- */
+  (function initFeatureCards() {
+    const cards = Array.from(document.querySelectorAll('.feature-card'));
+    if (!cards.length) return;
 
-  if (cards.length) {
-    // Inject the hand-drawn circle SVG into each card with a unique mask ID
-   // Inject the thin hand-drawn circle SVG into each card
-    cards.forEach((card) => {
-      card.insertAdjacentHTML(
-        "beforeend",
-        `
-        <svg class="feature-card--circle" viewBox="0 0 393.22 477.8" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-          <path class="circle-stroke" pathLength="100" vector-effect="non-scaling-stroke"
-            d="M 218,12 C 118,18 32,105 16,238 C 2,365 78,464 198,464 C 318,464 384,368 380,245 C 376,125 288,52 182,58 C 82,64 34,152 40,262 C 46,368 122,436 226,426 C 282,420 326,392 352,354" />
-        </svg>
-        `
-      );
-    });
+    const desktopQuery = window.matchMedia('(min-width: 993px)');
+    let cycleTimer = null;
+    let observer = null;
+    let activeIndex = 0;
 
-    let currentIndex = Array.from(cards).findIndex((card) =>
-      card.classList.contains("active")
-    );
-    if (currentIndex === -1) currentIndex = 0;
-
-    let timer = null;
-    let isPaused = false;
-
-    const setActiveCard = (index) => {
-      cards.forEach((card) => card.classList.remove("active"));
-      cards[index].classList.add("active");
-      currentIndex = index;
-    };
-
-    const stopRotation = () => {
-      clearInterval(timer);
-      timer = null;
-    };
-
-    const startRotation = () => {
-      stopRotation();
-      if (!isPaused && !document.hidden) {
-        timer = setInterval(() => {
-          setActiveCard((currentIndex + 1) % cards.length);
-        }, 3000);
-      }
-    };
-
-    if (cardsContainer) {
-      cardsContainer.addEventListener("mouseenter", () => {
-        isPaused = true;
-        stopRotation();
-      });
-
-      cardsContainer.addEventListener("mouseleave", () => {
-        isPaused = false;
-        startRotation();
+    function setActiveCard(targetCard) {
+      cards.forEach((card) => {
+        card.classList.toggle('active', card === targetCard);
       });
     }
 
-    cards.forEach((card, index) => {
-      card.addEventListener("click", () => {
-        setActiveCard(index);
-        startRotation();
+    function stopAll() {
+      if (cycleTimer) {
+        clearInterval(cycleTimer);
+        cycleTimer = null;
+      }
+      if (observer) {
+        observer.disconnect();
+        observer = null;
+      }
+    }
+
+    function startDesktopCycle() {
+      stopAll();
+      setActiveCard(cards[activeIndex]);
+
+      cycleTimer = setInterval(() => {
+        activeIndex = (activeIndex + 1) % cards.length;
+        setActiveCard(cards[activeIndex]);
+      }, 3200);
+    }
+
+    function startMobileScrollTrigger() {
+      stopAll();
+      // Clear any leftover desktop active state until a card scrolls into the center zone
+      cards.forEach((card) => card.classList.remove('active'));
+
+      observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              setActiveCard(entry.target);
+            }
+          });
+        },
+        {
+          // Triggers when a stacked card enters the middle 40% of the screen
+          rootMargin: '-30% 0px -30% 0px',
+          threshold: 0.1
+        }
+      );
+
+      cards.forEach((card) => observer.observe(card));
+    }
+
+    function handleBreakpointChange(e) {
+      if (e.matches) {
+        startDesktopCycle();
+      } else {
+        startMobileScrollTrigger();
+      }
+    }
+
+    // Optional: allow hovering/tapping a card on desktop to jump the circle to it
+    cards.forEach((card, idx) => {
+      card.addEventListener('mouseenter', () => {
+        if (desktopQuery.matches) {
+          activeIndex = idx;
+          startDesktopCycle();
+        }
       });
     });
 
-    document.addEventListener("visibilitychange", () => {
-      if (document.hidden) {
-        stopRotation();
-      } else {
-        startRotation();
-      }
-    });
+    handleBreakpointChange(desktopQuery);
+    desktopQuery.addEventListener('change', handleBreakpointChange);
+  })();
 
-    startRotation();
-  }
-});
-
-document.querySelectorAll('.hero--feature-doodles path, .hero--feature-doodles polyline, .hero--feature-doodles line').forEach((el, index) => {
+  document.querySelectorAll('.hero--feature-doodles path, .hero--feature-doodles polyline, .hero--feature-doodles line').forEach((el, index) => {
     const length = Math.ceil(el.getTotalLength());
     el.style.setProperty('--len', length);
     el.style.setProperty('--doodle-delay', `${0.4 + index * 0.12}s`);
+  });
 });
