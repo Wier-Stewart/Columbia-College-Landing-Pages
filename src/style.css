@@ -259,7 +259,7 @@ p:last-child {
   z-index: 10;
   width: 100%;
   height: auto;
-  padding: clamp(70px, 10vw, 100px) 20px calc(clamp(16px, 2vw, 24px) + 13.9cqw);
+  padding: clamp(70px, 10vw, 100px) 20px calc(clamp(10px, 2vw, 24px) + 13.9cqw);
 }
 .hero--top.yellow {
   --top-bg: #fbb03a;
@@ -294,6 +294,11 @@ p:last-child {
   mask-repeat: no-repeat;
   -webkit-mask-size: 100% 100%;
   mask-size: 100% 100%;
+}
+@media (max-width: 600px) {
+  .hero--top::after {
+    bottom: 8%;
+  }
 }
 .hero--top-tag {
   --base-color: #3d240d;
