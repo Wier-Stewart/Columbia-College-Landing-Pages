@@ -172,3 +172,9 @@ document.addEventListener("DOMContentLoaded", () => {
     startRotation();
   }
 });
+
+document.querySelectorAll('.hero--feature-doodles path, .hero--feature-doodles polyline, .hero--feature-doodles line').forEach((el, index) => {
+    const length = Math.ceil(el.getTotalLength());
+    el.style.setProperty('--len', length);
+    el.style.setProperty('--doodle-delay', `${0.4 + index * 0.12}s`);
+});
