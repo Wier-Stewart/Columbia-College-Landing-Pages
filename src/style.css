@@ -362,6 +362,14 @@ p:last-child {
   animation: doodleDrawLoop 4.5s cubic-bezier(0.22, 1, 0.36, 1) infinite;
   animation-delay: var(--doodle-delay, 0.4s);
 }
+.hero--feature-doodles .doodle-wobble {
+  opacity: 1;
+  stroke-dasharray: none;
+  stroke-dashoffset: 0;
+  transform-box: fill-box;
+  transform-origin: bottom center;
+  animation: crownRock 5s ease-in-out infinite alternate;
+}
 .hero--inner {
   position: relative;
   z-index: 15;
@@ -1211,6 +1219,17 @@ footer .footer--sub {
   }
   80%, 100% {
     stroke-dashoffset: 0;
+  }
+}
+@keyframes crownRock {
+  0% {
+    transform: rotate(-6deg);
+  }
+  50% {
+    transform: rotate(5deg);
+  }
+  100% {
+    transform: rotate(-4deg);
   }
 }
 /* --- SVG Handwriting Reveal Strokes --- */
