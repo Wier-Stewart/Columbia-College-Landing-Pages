@@ -44,6 +44,8 @@ html,
 body {
   position: relative;
   width: 100%;
+  max-width: 100%;
+  overflow-x: clip;
   padding: 0;
   background-color: #ffffff;
   color: #212121;
@@ -603,6 +605,7 @@ p:last-child {
 
 /* --- Feature Cards (3 Unnumbered Cards + Desktop Cycle / Mobile Scroll Circle) --- */
 .feature {
+  overflow-x: clip;
   background-color: #f6f4f9;
 }
 .feature .container {
