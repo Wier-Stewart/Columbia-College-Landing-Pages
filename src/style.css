@@ -244,6 +244,12 @@ p:last-child {
   background-repeat: repeat-x;
   background-size: contain;
   pointer-events: none;
+  filter: drop-shadow(1px -1px 0px rgba(33, 33, 33, 0.3));
+}
+@media (max-width: 600px) {
+  .hero::after {
+    height: 10%;
+  }
 }
 .hero--top {
   --slant: 6.5cqw;
@@ -356,6 +362,7 @@ p:last-child {
   width: 100%;
   height: 100%;
   pointer-events: none;
+  filter: drop-shadow(1px -1px 0px rgba(33, 33, 33, 0.3));
 }
 .hero--feature-doodles path,
 .hero--feature-doodles polyline,
