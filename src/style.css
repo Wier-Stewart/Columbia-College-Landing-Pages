@@ -234,7 +234,7 @@ p:last-child {
   z-index: 4;
   width: 101%;
   height: 20%;
-  background-image: url("src/images/checkers.svg");
+  background-image: url("images/checkers.svg");
   background-size: contain;
   background-repeat: repeat-x;
   background-position: 10% center;
