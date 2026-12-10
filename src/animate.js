@@ -90,19 +90,77 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
-  /* --- Responsive Feature Card Circle (Desktop Cycle / Mobile Scroll-Active) --- */
+  /* ========================================================================
+     3. Rotating Proof Strip (.trustbar / .proof-rotator)
+     ======================================================================== */
+  (function initProofRotator() {
+    const slides = Array.from(document.querySelectorAll(".proof-item"));
+    const dots = Array.from(document.querySelectorAll(".proof-dot"));
+    if (!slides.length) return;
+
+    let currentIndex = 0;
+    let proofTimer = null;
+
+    function showSlide(index) {
+      currentIndex = (index + slides.length) % slides.length;
+
+      slides.forEach((slide, i) => {
+        slide.classList.toggle("active", i === currentIndex);
+      });
+
+      dots.forEach((dot, i) => {
+        dot.classList.toggle("active", i === currentIndex);
+        dot.setAttribute("aria-selected", i === currentIndex ? "true" : "false");
+      });
+    }
+
+    function startRotation() {
+      if (prefersReducedMotion) return;
+      stopRotation();
+      proofTimer = setInterval(() => {
+        showSlide(currentIndex + 1);
+      }, 4000);
+    }
+
+    function stopRotation() {
+      if (proofTimer) {
+        clearInterval(proofTimer);
+        proofTimer = null;
+      }
+    }
+
+    dots.forEach((dot, idx) => {
+      dot.addEventListener("click", () => {
+        showSlide(idx);
+        startRotation();
+      });
+    });
+
+    const rotator = document.querySelector(".proof-rotator");
+    if (rotator) {
+      rotator.addEventListener("mouseenter", stopRotation);
+      rotator.addEventListener("mouseleave", startRotation);
+    }
+
+    showSlide(0);
+    startRotation();
+  })();
+
+  /* ========================================================================
+     4. Responsive Feature Card Circle (Desktop Cycle / Mobile Scroll-Active)
+     ======================================================================== */
   (function initFeatureCards() {
-    const cards = Array.from(document.querySelectorAll('.feature-card'));
+    const cards = Array.from(document.querySelectorAll(".feature-card"));
     if (!cards.length) return;
 
-    const desktopQuery = window.matchMedia('(min-width: 993px)');
+    const desktopQuery = window.matchMedia("(min-width: 993px)");
     let cycleTimer = null;
     let observer = null;
     let activeIndex = 0;
 
     function setActiveCard(targetCard) {
       cards.forEach((card) => {
-        card.classList.toggle('active', card === targetCard);
+        card.classList.toggle("active", card === targetCard);
       });
     }
 
@@ -121,6 +179,8 @@ document.addEventListener("DOMContentLoaded", () => {
       stopAll();
       setActiveCard(cards[activeIndex]);
 
+      if (prefersReducedMotion) return;
+
       cycleTimer = setInterval(() => {
         activeIndex = (activeIndex + 1) % cards.length;
         setActiveCard(cards[activeIndex]);
@@ -129,8 +189,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     function startMobileScrollTrigger() {
       stopAll();
-      // Clear any leftover desktop active state until a card scrolls into the center zone
-      cards.forEach((card) => card.classList.remove('active'));
+      cards.forEach((card) => card.classList.remove("active"));
 
       observer = new IntersectionObserver(
         (entries) => {
@@ -141,9 +200,8 @@ document.addEventListener("DOMContentLoaded", () => {
           });
         },
         {
-          // Triggers when a stacked card enters the middle 40% of the screen
-          rootMargin: '-30% 0px -30% 0px',
-          threshold: 0.1
+          rootMargin: "-30% 0px -30% 0px",
+          threshold: 0.1,
         }
       );
 
@@ -158,9 +216,8 @@ document.addEventListener("DOMContentLoaded", () => {
       }
     }
 
-    // Optional: allow hovering/tapping a card on desktop to jump the circle to it
     cards.forEach((card, idx) => {
-      card.addEventListener('mouseenter', () => {
+      card.addEventListener("mouseenter", () => {
         if (desktopQuery.matches) {
           activeIndex = idx;
           startDesktopCycle();
@@ -169,12 +226,19 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 
     handleBreakpointChange(desktopQuery);
-    desktopQuery.addEventListener('change', handleBreakpointChange);
+    desktopQuery.addEventListener("change", handleBreakpointChange);
   })();
 
-  document.querySelectorAll('.hero--feature-doodles path, .hero--feature-doodles polyline, .hero--feature-doodles line').forEach((el, index) => {
-    const length = Math.ceil(el.getTotalLength());
-    el.style.setProperty('--len', length);
-    el.style.setProperty('--doodle-delay', `${0.4 + index * 0.12}s`);
-  });
+  /* ========================================================================
+     5. Hero Doodle Auto-Stroke Measurement
+     ======================================================================== */
+  document
+    .querySelectorAll(
+      ".hero--feature-doodles path, .hero--feature-doodles polyline, .hero--feature-doodles line"
+    )
+    .forEach((el, index) => {
+      const length = Math.ceil(el.getTotalLength());
+      el.style.setProperty("--len", length);
+      el.style.setProperty("--doodle-delay", `${0.4 + index * 0.12}s`);
+    });
 });
