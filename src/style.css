@@ -181,22 +181,25 @@ p:last-child {
 }
 .logo-banner a {
   display: inline-flex;
-  margin: auto;
   align-items: center;
   justify-content: center;
   height: 100%;
+  margin: auto;
 }
 .logo-banner img {
-  max-width: 240px;
-  max-height: 80px;
-  padding: 10px 30px;
+  display: block;
+  width: 200px;
+  max-width: 100%;
+  height: auto;
+  padding: 12px 20px;
   object-fit: contain;
   object-position: center;
-  transition: 0.3s ease-in;
+  transition: width 0.3s ease, padding 0.3s ease;
 }
 @media (max-width: 768px) {
   .logo-banner img {
-    max-width: 200px;
+    width: 165px;
+    padding: 10px 16px;
   }
 }
 .logo-banner.scrolled {
@@ -206,15 +209,13 @@ p:last-child {
   clip-path: polygon(-25px 0, calc(100% + 25px) 0, calc(100% + 25px) 100%, 50% 100%, -25px 100%);
 }
 .logo-banner.scrolled img {
-  max-width: 160px;
-  max-height: 50px;
-  padding: 5px;
+  width: 145px;
+  padding: 6px 16px;
 }
 @media (max-width: 768px) {
   .logo-banner.scrolled img {
-    max-width: 100px;
-    object-fit: contain;
-    padding: 0;
+    width: 120px;
+    padding: 6px 12px;
   }
 }
 
