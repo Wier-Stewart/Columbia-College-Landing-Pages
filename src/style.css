@@ -28,11 +28,14 @@ html {
   margin: 0;
   scroll-behavior: smooth;
   scroll-padding-top: 100px;
+  max-width: 100%;
+  background-color: rgb(87.4688057041%, 83.4046345811%, 94.2424242424%);
 }
 
 body {
-  max-width: 2560px;
+  max-width: 1920px;
   margin: 0 auto;
+  background-color: #ffffff;
 }
 @media (max-width: 768px) {
   body {
@@ -44,10 +47,8 @@ html,
 body {
   position: relative;
   width: 100%;
-  max-width: 100%;
   overflow-x: clip;
   padding: 0;
-  background-color: #ffffff;
   color: #212121;
   font-family: proxima-nova, sans-serif;
   font-size: clamp(18px, 3vw, 20px);
