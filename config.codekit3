@@ -293,6 +293,32 @@
       "q" : 90,
       "rq" : 75
     },
+    "\/src\/images\/Untitled-2-01.jpg" : {
+      "ft" : 16384,
+      "iS" : 0,
+      "jF" : 0,
+      "oA" : 0,
+      "oAP" : "\/build\/images\/Untitled-2-01.jpg",
+      "oF" : 0,
+      "oIPL" : 0,
+      "opt" : 1,
+      "ou" : "lpckwebp-none",
+      "q" : 100,
+      "rq" : 75
+    },
+    "\/src\/images\/Untitled-2-03.jpg" : {
+      "ft" : 16384,
+      "iS" : 1743932,
+      "jF" : 0,
+      "oA" : 0,
+      "oAP" : "\/build\/images\/Untitled-2-03.jpg",
+      "oF" : 0,
+      "oIPL" : 0,
+      "opt" : 1,
+      "ou" : "lpckwebp-none",
+      "q" : 100,
+      "rq" : 75
+    },
     "\/src\/style.css" : {
       "aP" : 1,
       "ci" : 0,
@@ -334,7 +360,7 @@
   "projectAttributes" : {
     "creationDate" : 815420322.85919297,
     "displayValue" : "Columbia College Landing Pages",
-    "displayValueWasSetByUser" : 0,
+    "displayValueWasSetByUser" : 1,
     "iconImageName" : "brackets-rose",
     "iconImageWasSetByUser" : 0
   },
