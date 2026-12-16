@@ -345,7 +345,7 @@ p:last-child {
   width: 100%;
   height: auto;
   margin: -15cqw auto 0;
-  aspect-ratio: 16/10;
+  aspect-ratio: 1920/1200;
   background-position: center;
   background-repeat: no-repeat;
   background-size: cover;
@@ -363,12 +363,13 @@ p:last-child {
 }
 .hero--feature-doodles {
   position: absolute;
-  inset: 0;
-  z-index: 2;
+  bottom: 0;
+  left: 0;
+  z-index: 12;
   width: 100%;
-  height: 100%;
+  height: auto;
+  aspect-ratio: 1920/1200;
   pointer-events: none;
-  filter: drop-shadow(1px -1px 0px rgba(33, 33, 33, 0.3));
 }
 .hero--feature-doodles path,
 .hero--feature-doodles polyline,
