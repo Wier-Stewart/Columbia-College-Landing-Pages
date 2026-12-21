@@ -39,20 +39,20 @@
       "oAP" : "\/build\/favicon.ico",
       "oF" : 0
     },
-    "\/gemini.html" : {
-      "cB" : 0,
-      "ft" : 8192,
-      "hM" : 0,
-      "oA" : 0,
-      "oAP" : "\/build\/gemini.html",
-      "oF" : 0
-    },
     "\/index.html" : {
       "cB" : 0,
       "ft" : 8192,
       "hM" : 0,
       "oA" : 0,
       "oAP" : "\/build\/index.html",
+      "oF" : 0
+    },
+    "\/non-traditional-transfer-students.html" : {
+      "cB" : 0,
+      "ft" : 8192,
+      "hM" : 0,
+      "oA" : 0,
+      "oAP" : "\/build\/non-traditional-transfer-students.html",
       "oF" : 0
     },
     "\/package-lock.json" : {
@@ -77,6 +77,14 @@
       "hM" : 0,
       "oA" : 0,
       "oAP" : "\/build\/parents-prospective-undergraduates.html",
+      "oF" : 0
+    },
+    "\/prospective-graduate-students.html" : {
+      "cB" : 0,
+      "ft" : 8192,
+      "hM" : 0,
+      "oA" : 0,
+      "oAP" : "\/build\/prospective-graduate-students.html",
       "oF" : 0
     },
     "\/src\/animate.js" : {
