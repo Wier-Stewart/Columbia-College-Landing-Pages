@@ -71,6 +71,14 @@
       "oO" : 1,
       "oS" : 1
     },
+    "\/parents-prospective-undergraduates.html" : {
+      "cB" : 0,
+      "ft" : 8192,
+      "hM" : 0,
+      "oA" : 0,
+      "oAP" : "\/build\/parents-prospective-undergraduates.html",
+      "oF" : 0
+    },
     "\/src\/animate.js" : {
       "bF" : 0,
       "ft" : 64,
@@ -295,7 +303,7 @@
     },
     "\/src\/images\/Untitled-2-01.jpg" : {
       "ft" : 16384,
-      "iS" : 0,
+      "iS" : 611947,
       "jF" : 0,
       "oA" : 0,
       "oAP" : "\/build\/images\/Untitled-2-01.jpg",
