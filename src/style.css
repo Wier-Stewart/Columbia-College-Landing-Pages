@@ -352,7 +352,6 @@ p:last-child {
   animation: heroFadeIn 0.7s ease-out 0.15s both;
 }
 .hero--feature::before {
-  content: "";
   position: absolute;
   inset: 0;
   z-index: 1;
@@ -501,8 +500,8 @@ p:last-child {
 
 .swirl-arrow {
   position: absolute;
-  top: -90%;
-  left: -18%;
+  bottom: 93%;
+  right: 90%;
   z-index: 10;
   width: 66px;
   height: auto;

@@ -95,6 +95,30 @@
       "oAP" : "\/build\/school-of-arts-and-sciences.html",
       "oF" : 0
     },
+    "\/school-of-business-and-leadership.html" : {
+      "cB" : 0,
+      "ft" : 8192,
+      "hM" : 0,
+      "oA" : 0,
+      "oAP" : "\/build\/school-of-business-and-leadership.html",
+      "oF" : 0
+    },
+    "\/school-of-education.html" : {
+      "cB" : 0,
+      "ft" : 8192,
+      "hM" : 0,
+      "oA" : 0,
+      "oAP" : "\/build\/school-of-education.html",
+      "oF" : 0
+    },
+    "\/school-of-health-sciences.html" : {
+      "cB" : 0,
+      "ft" : 8192,
+      "hM" : 0,
+      "oA" : 0,
+      "oAP" : "\/build\/school-of-health-sciences.html",
+      "oF" : 0
+    },
     "\/src\/animate.js" : {
       "bF" : 0,
       "ft" : 64,
@@ -332,7 +356,7 @@
     },
     "\/src\/images\/Untitled-2-02.jpg" : {
       "ft" : 16384,
-      "iS" : 0,
+      "iS" : 2488601,
       "jF" : 0,
       "oA" : 0,
       "oAP" : "\/build\/images\/Untitled-2-02.jpg",
