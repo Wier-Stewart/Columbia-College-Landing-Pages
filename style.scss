@@ -859,12 +859,12 @@ p {
     }
 
     &.active {
-        border-color: $red;
+        border-color:$red;
         transform: translateY(-6px);
         box-shadow: 0 10px 24px rgba($plum, 0.14);
 
         .feature-card--circle {
-            opacity: 1;
+            opacity: .7;
             transition: opacity 0.05s ease;
 
             .circle-stroke {
