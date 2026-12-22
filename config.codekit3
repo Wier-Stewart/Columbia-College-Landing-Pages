@@ -330,6 +330,19 @@
       "q" : 100,
       "rq" : 75
     },
+    "\/src\/images\/Untitled-2-02.jpg" : {
+      "ft" : 16384,
+      "iS" : 0,
+      "jF" : 0,
+      "oA" : 0,
+      "oAP" : "\/build\/images\/Untitled-2-02.jpg",
+      "oF" : 0,
+      "oIPL" : 0,
+      "opt" : 1,
+      "ou" : "lpckwebp-none",
+      "q" : 100,
+      "rq" : 75
+    },
     "\/src\/images\/Untitled-2-03.jpg" : {
       "ft" : 16384,
       "iS" : 1743932,
