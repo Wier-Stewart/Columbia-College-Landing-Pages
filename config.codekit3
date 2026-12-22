@@ -249,6 +249,16 @@
       "q" : 90,
       "rq" : 75
     },
+    "\/src\/images\/lines.svg" : {
+      "ft" : 2097152,
+      "miP" : 0,
+      "oA" : 0,
+      "oAP" : "\/build\/images\/lines.svg",
+      "oF" : 0,
+      "opt" : 1,
+      "plM" : 52780316221407,
+      "prP" : 0
+    },
     "\/src\/images\/logo-stacked-horz-rgb.svg" : {
       "ft" : 2097152,
       "miP" : 0,
@@ -264,6 +274,16 @@
       "miP" : 0,
       "oA" : 0,
       "oAP" : "\/build\/images\/logo-white.svg",
+      "oF" : 0,
+      "opt" : 1,
+      "plM" : 52780316221407,
+      "prP" : 0
+    },
+    "\/src\/images\/loops.svg" : {
+      "ft" : 2097152,
+      "miP" : 0,
+      "oA" : 0,
+      "oAP" : "\/build\/images\/loops.svg",
       "oF" : 0,
       "opt" : 1,
       "plM" : 52780316221407,
