@@ -87,6 +87,14 @@
       "oAP" : "\/build\/prospective-graduate-students.html",
       "oF" : 0
     },
+    "\/school-of-arts-and-sciences.html" : {
+      "cB" : 0,
+      "ft" : 8192,
+      "hM" : 0,
+      "oA" : 0,
+      "oAP" : "\/build\/school-of-arts-and-sciences.html",
+      "oF" : 0
+    },
     "\/src\/animate.js" : {
       "bF" : 0,
       "ft" : 64,
