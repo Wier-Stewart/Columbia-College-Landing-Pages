@@ -346,8 +346,9 @@ p {
     &.lines {
         &:after {
             background-image: url("images/lines.svg");
-            background-repeat: repeat-y;
+            background-repeat: no-repeat;
             background-size: cover;
+            height: 15%;
         }
     }
 
@@ -374,6 +375,7 @@ p {
                 left: 0%;
                 -webkit-mask-repeat: repeat-x;
                 mask-repeat: repeat-x;
+
 
                 @include vs {
                     bottom: 7%;

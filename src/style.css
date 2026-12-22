@@ -259,8 +259,9 @@ p:last-child {
 }
 .hero.lines:after {
   background-image: url("images/lines.svg");
-  background-repeat: repeat-y;
+  background-repeat: no-repeat;
   background-size: cover;
+  height: 15%;
 }
 .hero--top {
   --slant: 6.5cqw;
