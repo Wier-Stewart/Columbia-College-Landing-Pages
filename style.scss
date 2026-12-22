@@ -236,6 +236,10 @@ p {
     height: 20px;
     overflow: visible;
 
+    @include md {
+        bottom: -15px;
+    }
+
     .continuous-line {
         stroke-dasharray: 480;
         stroke-dashoffset: 480;
@@ -859,7 +863,7 @@ p {
     }
 
     &.active {
-        border-color:$red;
+        border-color: $red;
         transform: translateY(-6px);
         box-shadow: 0 10px 24px rgba($plum, 0.14);
 
